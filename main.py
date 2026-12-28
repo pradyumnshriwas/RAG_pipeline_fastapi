@@ -34,9 +34,9 @@ docs=loader.load()
 splitter=RecursiveCharacterTextSplitter(chunk_size=500,chunk_overlap=50)
 chunks=splitter.split_documents(docs)
 embeddings=HuggingFaceEmbeddings(model_name="sentence-transformers/all-MiniLM-L6-v2")
-vectorstore=InMemoryVectorStore.from_documents(chunks,embedding=embeddings)
+vectorstore=InMemoryVectorStore.from_documents(documents=chunks,embedding=embeddings)
 
-retriever=vectorstore.as_retriever(search_kwargs={"k":2})
+retriever=vectorstore.as_retriever(search_type="similarity", search_kwargs={"k":2})
 
 def format_docs(docs):
     return "\n\n".join(doc.page_content for doc in docs)
@@ -56,9 +56,16 @@ rag_chain = {"question": RunnablePassthrough(),
              "context": retriever | format_docs
             } | prompt | model | StrOutputParser()
 
-query=input("input your query")
+# query=input("input your query")
 
-response=rag_chain.invoke(query)
+# response=rag_chain.invoke(query)
 
-print(response)
+# print(response)
+
+# endpoint register 
+
+@app.post("/ask",response_model=AnswerResponse)
+def ask_question(req:QueryRequest):
+  answer = rag_chain.invoke(req.question)
+  return AnswerResponse(status="sucess 200",result=answer)
 
