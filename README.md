@@ -4,6 +4,11 @@ A small Retrieval-Augmented Generation (RAG) API built with FastAPI. It loads a
 PDF, splits its text into chunks, embeds the chunks locally, and uses Google
 Gemini to answer questions using the retrieved context.
 
+## Live deployments
+
+- [RAG app v1.1](https://rag-app-v1-1.onrender.com)
+- [RAG app v1](https://rag-app-v1.onrender.com)
+
 ## Requirements
 
 - Python 3.13 or newer
